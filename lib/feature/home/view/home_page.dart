@@ -35,12 +35,15 @@ class _HomeView extends StatelessWidget {
             Expanded(
               child: BlocBuilder<PlaylistCubit, PlaylistState>(
                 builder: (context, state) {
-                  if (state.status == PlaylistStatus.failure) {
-                    return Center(
-                      child: Text(state.errorMessage ?? 'Unknown'),
-                    );
+                  final status = state.status;
+                  if (status == PlaylistStatus.failure ||
+                      status == PlaylistStatus.initial) {
+                    final textMessage = status == PlaylistStatus.failure
+                        ? state.errorMessage ?? 'Something went wrong'
+                        : 'Enter playlist URL to get the playlist';
+                    return MessageTextView(message: textMessage);
                   }
-                  if (state.status == PlaylistStatus.success) {
+                  if (status == PlaylistStatus.success) {
                     final playlist = state.playlist;
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,11 +67,7 @@ class _HomeView extends StatelessWidget {
                       ],
                     );
                   }
-                  return const Center(
-                    child: CircularProgressIndicator(
-                      color: Colors.blue,
-                    ),
-                  );
+                  return const PlaylistProgressIndicator();
                 },
               ),
             ),
