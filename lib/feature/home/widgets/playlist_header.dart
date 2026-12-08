@@ -1,7 +1,16 @@
 import 'package:flutter/material.dart';
 
 class PlaylistHeader extends StatelessWidget {
-  const PlaylistHeader({super.key});
+  final String name;
+  final String? avatar;
+  final String? description;
+
+  const PlaylistHeader({
+    super.key,
+    required this.avatar,
+    required this.description,
+    required this.name,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +20,7 @@ class PlaylistHeader extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(12),
           child: Image.network(
-            'https://picsum.photos/300',
+            avatar ?? 'https://picsum.photos/300',
             width: 110,
             height: 110,
             fit: BoxFit.cover,
@@ -34,12 +43,12 @@ class PlaylistHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Playlist name',
+                name,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 8),
               Text(
-                'Playlist description goes here. It can contain multiple lines of text.',
+                description ?? 'Unknown',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],

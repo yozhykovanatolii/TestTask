@@ -1,37 +1,44 @@
 import 'package:flutter/material.dart';
+import 'package:test_task_musconv/feature/home/data/models/song.dart';
 
 class SongsListView extends StatelessWidget {
-  const SongsListView({super.key});
+  final List<Song> songs;
+  const SongsListView({
+    super.key,
+    required this.songs,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: 10,
+      itemCount: songs.length,
       itemBuilder: (context, index) {
-        return const _SongTile();
+        return _SongTile(songs[index]);
       },
     );
   }
 }
 
 class _SongTile extends StatelessWidget {
-  const _SongTile();
+  final Song song;
+
+  const _SongTile(this.song);
 
   @override
   Widget build(BuildContext context) {
-    return const ListTile(
+    return ListTile(
       contentPadding: EdgeInsets.zero,
       title: Text(
-        'Love wins all',
+        song.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
-        'IU • The Winning',
+        '${song.artist} • ${song.album}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
-      trailing: Text('04:31'),
+      trailing: Text(song.duration ?? '00:00'),
     );
   }
 }

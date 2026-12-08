@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:test_task_musconv/feature/home/cubit/playlist_cubit.dart';
+import 'package:test_task_musconv/feature/home/cubit/playlist_state.dart';
 import 'package:test_task_musconv/feature/home/widgets/widgets.dart';
 
 class HomePage extends StatelessWidget {
@@ -32,20 +33,43 @@ class _HomeView extends StatelessWidget {
             const PlaylistUrlInput(),
             const SizedBox(height: 30),
             Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const PlaylistHeader(),
-                  const SizedBox(height: 24),
-                  Text(
-                    'Songs',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 10),
-                  const Expanded(
-                    child: SongsListView(),
-                  ),
-                ],
+              child: BlocBuilder<PlaylistCubit, PlaylistState>(
+                builder: (context, state) {
+                  if (state.status == PlaylistStatus.failure) {
+                    return Center(
+                      child: Text(state.errorMessage ?? 'Unknown'),
+                    );
+                  }
+                  if (state.status == PlaylistStatus.success) {
+                    final playlist = state.playlist;
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        PlaylistHeader(
+                          avatar: playlist.avatar,
+                          description: playlist.description,
+                          name: playlist.name,
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          'Songs',
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 10),
+                        Expanded(
+                          child: SongsListView(
+                            songs: playlist.songs,
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: Colors.blue,
+                    ),
+                  );
+                },
               ),
             ),
           ],
