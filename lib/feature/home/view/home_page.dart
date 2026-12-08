@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:test_task_musconv/feature/home/cubit/playlist_cubit.dart';
 import 'package:test_task_musconv/feature/home/widgets/widgets.dart';
 
@@ -9,7 +10,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => PlaylistCubit(),
+      create: (_) => GetIt.I<PlaylistCubit>(),
       child: const _HomeView(),
     );
   }

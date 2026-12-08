@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:test_task_musconv/dependencies.dart';
 import 'package:test_task_musconv/feature/home/home.dart';
 
 void main() {
+  Dependencies.setupDependencies();
   runApp(const TestTaskMuscConv());
 }
 
