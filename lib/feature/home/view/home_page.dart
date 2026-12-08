@@ -6,13 +6,35 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: SafeArea(
-        minimum: EdgeInsets.symmetric(
+        minimum: const EdgeInsets.symmetric(
           horizontal: 15,
           vertical: 60,
         ),
-        child: PlaylistUrlInput(),
+        child: Column(
+          children: [
+            const PlaylistUrlInput(),
+            const SizedBox(height: 30),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const PlaylistHeader(),
+                  const SizedBox(height: 24),
+                  Text(
+                    'Songs',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 10),
+                  const Expanded(
+                    child: SongsListView(),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
