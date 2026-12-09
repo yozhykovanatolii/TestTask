@@ -43,7 +43,7 @@ A simple Flutter application that allows users to parse music playlists, retriev
 
 1. Clone the repository
 ```bash
-git clone https://github.com/yozhykovanatolii/TestTaskMusConv.git
+git clone https://github.com/yozhykovanatolii/TestTask.git
 ```
 
 2. Install dependencies
