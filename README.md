@@ -1,4 +1,4 @@
-# TestTaskMusConv
+# TestTask
 
 A simple Flutter application that allows users to parse music playlists, retrieve playlist information, and browse song details including title, artist, album, and duration.
 
